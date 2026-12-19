@@ -1,0 +1,795 @@
+{
+  "index": {
+    "n_docs": 26,
+    "n_chunks": 52,
+    "vector_dim": 812,
+    "chunk_size": 400,
+    "overlap": 80,
+    "chunk_ms": 0.4315569995014812,
+    "embed_ms": 10.209588000179792,
+    "qdrant_upsert_ms": 20.66612599992368,
+    "index_total_ms": 31.307270999604953,
+    "qdrant_mode": "in-memory (:memory:)",
+    "points_in_qdrant": 52
+  },
+  "methods": {
+    "qdrant": {
+      "overall": {
+        "recall@1": 0.725,
+        "recall@3": 0.9,
+        "recall@5": 0.95,
+        "mrr": 0.8205505952380954,
+        "n": 40
+      },
+      "splits": {
+        "lexical": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "n": 20
+        },
+        "paraphrase": {
+          "recall@1": 0.45,
+          "recall@3": 0.8,
+          "recall@5": 0.9,
+          "mrr": 0.6411011904761905,
+          "n": 20
+        }
+      },
+      "latency_ms": {
+        "p50": 1.2268400005268632,
+        "p95": 1.393348999954469,
+        "mean": 1.2514148900072541,
+        "n_samples": 400
+      }
+    },
+    "bm25": {
+      "overall": {
+        "recall@1": 0.7,
+        "recall@3": 0.85,
+        "recall@5": 0.95,
+        "mrr": 0.8037920168067227,
+        "n": 40
+      },
+      "splits": {
+        "lexical": {
+          "recall@1": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.975,
+          "n": 20
+        },
+        "paraphrase": {
+          "recall@1": 0.45,
+          "recall@3": 0.7,
+          "recall@5": 0.9,
+          "mrr": 0.6325840336134454,
+          "n": 20
+        }
+      },
+      "latency_ms": {
+        "p50": 0.14415600071515655,
+        "p95": 0.19841799985442776,
+        "mean": 0.15113229749204038,
+        "n_samples": 400
+      }
+    },
+    "bruteforce": {
+      "overall": {
+        "recall@1": 0.725,
+        "recall@3": 0.9,
+        "recall@5": 0.95,
+        "mrr": 0.8205505952380954,
+        "n": 40
+      },
+      "splits": {
+        "lexical": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "n": 20
+        },
+        "paraphrase": {
+          "recall@1": 0.45,
+          "recall@3": 0.8,
+          "recall@5": 0.9,
+          "mrr": 0.6411011904761905,
+          "n": 20
+        }
+      },
+      "latency_ms": {
+        "p50": 0.402423000195995,
+        "p95": 0.46387499969569035,
+        "mean": 0.4088926025042383,
+        "n_samples": 400
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "recall@1": 0.7,
+        "recall@3": 0.875,
+        "recall@5": 0.95,
+        "mrr": 0.8065625000000001,
+        "n": 40
+      },
+      "splits": {
+        "lexical": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "n": 20
+        },
+        "paraphrase": {
+          "recall@1": 0.4,
+          "recall@3": 0.75,
+          "recall@5": 0.9,
+          "mrr": 0.6131249999999999,
+          "n": 20
+        }
+      },
+      "latency_ms": {
+        "p50": 1.475682000091183,
+        "p95": 2.707358999941789,
+        "mean": 1.677960434981287,
+        "n_samples": 400
+      }
+    }
+  },
+  "misses": {
+    "qdrant": [
+      {
+        "qid": "P01",
+        "kind": "paraphrase",
+        "question": "My parcel has not shown up yet. How many days should delivery normally take?",
+        "gold": [
+          "shipping-times"
+        ],
+        "gold_rank": 7,
+        "top3": [
+          "boot-sizing",
+          "order-tracking",
+          "clearance-final-sale"
+        ]
+      },
+      {
+        "qid": "P02",
+        "kind": "paraphrase",
+        "question": "I changed my mind about a jacket I have not worn. How long do I have to send it back?",
+        "gold": [
+          "returns-window"
+        ],
+        "gold_rank": 4,
+        "top3": [
+          "waterproof-care",
+          "warranty",
+          "price-match"
+        ]
+      },
+      {
+        "qid": "P03",
+        "kind": "paraphrase",
+        "question": "The warehouse has my returned boots. When will the money be back on my card?",
+        "gold": [
+          "refund-timing"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "boot-sizing",
+          "refund-timing",
+          "gift-cards"
+        ]
+      },
+      {
+        "qid": "P09",
+        "kind": "paraphrase",
+        "question": "I was given a prepaid card for my birthday. How can I see how much money is left on it?",
+        "gold": [
+          "gift-cards"
+        ],
+        "gold_rank": 3,
+        "top3": [
+          "loyalty-program",
+          "returns-window",
+          "gift-cards"
+        ]
+      },
+      {
+        "qid": "P10",
+        "kind": "paraphrase",
+        "question": "Do I get anything back for shopping here regularly, like money off later orders?",
+        "gold": [
+          "loyalty-program"
+        ],
+        "gold_rank": 5,
+        "top3": [
+          "group-orders",
+          "damaged-item",
+          "returns-window"
+        ]
+      },
+      {
+        "qid": "P11",
+        "kind": "paraphrase",
+        "question": "Another shop is selling the same boots for less this week. Can I get the difference back?",
+        "gold": [
+          "price-match"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "exchange-size",
+          "price-match",
+          "boot-sizing"
+        ]
+      },
+      {
+        "qid": "P13",
+        "kind": "paraphrase",
+        "question": "I live in Toronto. Can you send me a tent, and will I owe extra tax when it arrives?",
+        "gold": [
+          "international-shipping"
+        ],
+        "gold_rank": 16,
+        "top3": [
+          "tent-sizing",
+          "gift-wrapping",
+          "repair-service"
+        ]
+      },
+      {
+        "qid": "P16",
+        "kind": "paraphrase",
+        "question": "I only need a bear canister for one weekend trip. Can I borrow one instead of buying?",
+        "gold": [
+          "rental-program"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "damaged-item",
+          "rental-program",
+          "tent-sizing"
+        ]
+      },
+      {
+        "qid": "P17",
+        "kind": "paraphrase",
+        "question": "I am at university and money is tight. Is there a cheaper price for people in education?",
+        "gold": [
+          "student-discount"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "tent-sizing",
+          "student-discount",
+          "loyalty-program"
+        ]
+      },
+      {
+        "qid": "P18",
+        "kind": "paraphrase",
+        "question": "The box was crushed and the stove inside is dented. How do I get a replacement?",
+        "gold": [
+          "damaged-item"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "returns-window",
+          "damaged-item",
+          "order-tracking"
+        ]
+      },
+      {
+        "qid": "P20",
+        "kind": "paraphrase",
+        "question": "I need a headlamp today, not next week. Can I order now and collect it from a shop this afternoon?",
+        "gold": [
+          "store-pickup"
+        ],
+        "gold_rank": 3,
+        "top3": [
+          "returns-window",
+          "exchange-size",
+          "store-pickup"
+        ]
+      }
+    ],
+    "bm25": [
+      {
+        "qid": "L01",
+        "kind": "lexical",
+        "question": "How long does standard shipping take and what does it cost?",
+        "gold": [
+          "shipping-times"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "boot-sizing",
+          "shipping-times",
+          "price-match"
+        ]
+      },
+      {
+        "qid": "P01",
+        "kind": "paraphrase",
+        "question": "My parcel has not shown up yet. How many days should delivery normally take?",
+        "gold": [
+          "shipping-times"
+        ],
+        "gold_rank": 5,
+        "top3": [
+          "boot-sizing",
+          "order-tracking",
+          "clearance-final-sale"
+        ]
+      },
+      {
+        "qid": "P02",
+        "kind": "paraphrase",
+        "question": "I changed my mind about a jacket I have not worn. How long do I have to send it back?",
+        "gold": [
+          "returns-window"
+        ],
+        "gold_rank": 4,
+        "top3": [
+          "waterproof-care",
+          "gift-cards",
+          "warranty"
+        ]
+      },
+      {
+        "qid": "P08",
+        "kind": "paraphrase",
+        "question": "The main closure on my tent is broken. What will it cost to have it fixed and how long will it take?",
+        "gold": [
+          "repair-service"
+        ],
+        "gold_rank": 7,
+        "top3": [
+          "gift-cards",
+          "exchange-size",
+          "down-washing"
+        ]
+      },
+      {
+        "qid": "P09",
+        "kind": "paraphrase",
+        "question": "I was given a prepaid card for my birthday. How can I see how much money is left on it?",
+        "gold": [
+          "gift-cards"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "loyalty-program",
+          "gift-cards",
+          "returns-window"
+        ]
+      },
+      {
+        "qid": "P10",
+        "kind": "paraphrase",
+        "question": "Do I get anything back for shopping here regularly, like money off later orders?",
+        "gold": [
+          "loyalty-program"
+        ],
+        "gold_rank": 4,
+        "top3": [
+          "group-orders",
+          "damaged-item",
+          "returns-window"
+        ]
+      },
+      {
+        "qid": "P11",
+        "kind": "paraphrase",
+        "question": "Another shop is selling the same boots for less this week. Can I get the difference back?",
+        "gold": [
+          "price-match"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "exchange-size",
+          "price-match",
+          "boot-sizing"
+        ]
+      },
+      {
+        "qid": "P13",
+        "kind": "paraphrase",
+        "question": "I live in Toronto. Can you send me a tent, and will I owe extra tax when it arrives?",
+        "gold": [
+          "international-shipping"
+        ],
+        "gold_rank": 17,
+        "top3": [
+          "tent-sizing",
+          "gift-wrapping",
+          "damaged-item"
+        ]
+      },
+      {
+        "qid": "P16",
+        "kind": "paraphrase",
+        "question": "I only need a bear canister for one weekend trip. Can I borrow one instead of buying?",
+        "gold": [
+          "rental-program"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "damaged-item",
+          "rental-program",
+          "tent-sizing"
+        ]
+      },
+      {
+        "qid": "P17",
+        "kind": "paraphrase",
+        "question": "I am at university and money is tight. Is there a cheaper price for people in education?",
+        "gold": [
+          "student-discount"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "tent-sizing",
+          "student-discount",
+          "loyalty-program"
+        ]
+      },
+      {
+        "qid": "P19",
+        "kind": "paraphrase",
+        "question": "These boots are a size too small. Can I swap them without waiting weeks?",
+        "gold": [
+          "exchange-size"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "boot-sizing",
+          "exchange-size",
+          "repair-service"
+        ]
+      },
+      {
+        "qid": "P20",
+        "kind": "paraphrase",
+        "question": "I need a headlamp today, not next week. Can I order now and collect it from a shop this afternoon?",
+        "gold": [
+          "store-pickup"
+        ],
+        "gold_rank": 4,
+        "top3": [
+          "returns-window",
+          "damaged-item",
+          "exchange-size"
+        ]
+      }
+    ],
+    "bruteforce": [
+      {
+        "qid": "P01",
+        "kind": "paraphrase",
+        "question": "My parcel has not shown up yet. How many days should delivery normally take?",
+        "gold": [
+          "shipping-times"
+        ],
+        "gold_rank": 7,
+        "top3": [
+          "boot-sizing",
+          "order-tracking",
+          "clearance-final-sale"
+        ]
+      },
+      {
+        "qid": "P02",
+        "kind": "paraphrase",
+        "question": "I changed my mind about a jacket I have not worn. How long do I have to send it back?",
+        "gold": [
+          "returns-window"
+        ],
+        "gold_rank": 4,
+        "top3": [
+          "waterproof-care",
+          "warranty",
+          "price-match"
+        ]
+      },
+      {
+        "qid": "P03",
+        "kind": "paraphrase",
+        "question": "The warehouse has my returned boots. When will the money be back on my card?",
+        "gold": [
+          "refund-timing"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "boot-sizing",
+          "refund-timing",
+          "gift-cards"
+        ]
+      },
+      {
+        "qid": "P09",
+        "kind": "paraphrase",
+        "question": "I was given a prepaid card for my birthday. How can I see how much money is left on it?",
+        "gold": [
+          "gift-cards"
+        ],
+        "gold_rank": 3,
+        "top3": [
+          "loyalty-program",
+          "returns-window",
+          "gift-cards"
+        ]
+      },
+      {
+        "qid": "P10",
+        "kind": "paraphrase",
+        "question": "Do I get anything back for shopping here regularly, like money off later orders?",
+        "gold": [
+          "loyalty-program"
+        ],
+        "gold_rank": 5,
+        "top3": [
+          "group-orders",
+          "damaged-item",
+          "returns-window"
+        ]
+      },
+      {
+        "qid": "P11",
+        "kind": "paraphrase",
+        "question": "Another shop is selling the same boots for less this week. Can I get the difference back?",
+        "gold": [
+          "price-match"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "exchange-size",
+          "price-match",
+          "boot-sizing"
+        ]
+      },
+      {
+        "qid": "P13",
+        "kind": "paraphrase",
+        "question": "I live in Toronto. Can you send me a tent, and will I owe extra tax when it arrives?",
+        "gold": [
+          "international-shipping"
+        ],
+        "gold_rank": 16,
+        "top3": [
+          "tent-sizing",
+          "gift-wrapping",
+          "repair-service"
+        ]
+      },
+      {
+        "qid": "P16",
+        "kind": "paraphrase",
+        "question": "I only need a bear canister for one weekend trip. Can I borrow one instead of buying?",
+        "gold": [
+          "rental-program"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "damaged-item",
+          "rental-program",
+          "tent-sizing"
+        ]
+      },
+      {
+        "qid": "P17",
+        "kind": "paraphrase",
+        "question": "I am at university and money is tight. Is there a cheaper price for people in education?",
+        "gold": [
+          "student-discount"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "tent-sizing",
+          "student-discount",
+          "loyalty-program"
+        ]
+      },
+      {
+        "qid": "P18",
+        "kind": "paraphrase",
+        "question": "The box was crushed and the stove inside is dented. How do I get a replacement?",
+        "gold": [
+          "damaged-item"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "returns-window",
+          "damaged-item",
+          "order-tracking"
+        ]
+      },
+      {
+        "qid": "P20",
+        "kind": "paraphrase",
+        "question": "I need a headlamp today, not next week. Can I order now and collect it from a shop this afternoon?",
+        "gold": [
+          "store-pickup"
+        ],
+        "gold_rank": 3,
+        "top3": [
+          "returns-window",
+          "exchange-size",
+          "store-pickup"
+        ]
+      }
+    ],
+    "hybrid": [
+      {
+        "qid": "P01",
+        "kind": "paraphrase",
+        "question": "My parcel has not shown up yet. How many days should delivery normally take?",
+        "gold": [
+          "shipping-times"
+        ],
+        "gold_rank": 6,
+        "top3": [
+          "boot-sizing",
+          "order-tracking",
+          "clearance-final-sale"
+        ]
+      },
+      {
+        "qid": "P02",
+        "kind": "paraphrase",
+        "question": "I changed my mind about a jacket I have not worn. How long do I have to send it back?",
+        "gold": [
+          "returns-window"
+        ],
+        "gold_rank": 4,
+        "top3": [
+          "waterproof-care",
+          "warranty",
+          "gift-cards"
+        ]
+      },
+      {
+        "qid": "P03",
+        "kind": "paraphrase",
+        "question": "The warehouse has my returned boots. When will the money be back on my card?",
+        "gold": [
+          "refund-timing"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "boot-sizing",
+          "refund-timing",
+          "gift-cards"
+        ]
+      },
+      {
+        "qid": "P08",
+        "kind": "paraphrase",
+        "question": "The main closure on my tent is broken. What will it cost to have it fixed and how long will it take?",
+        "gold": [
+          "repair-service"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "gift-cards",
+          "repair-service",
+          "exchange-size"
+        ]
+      },
+      {
+        "qid": "P09",
+        "kind": "paraphrase",
+        "question": "I was given a prepaid card for my birthday. How can I see how much money is left on it?",
+        "gold": [
+          "gift-cards"
+        ],
+        "gold_rank": 3,
+        "top3": [
+          "loyalty-program",
+          "returns-window",
+          "gift-cards"
+        ]
+      },
+      {
+        "qid": "P10",
+        "kind": "paraphrase",
+        "question": "Do I get anything back for shopping here regularly, like money off later orders?",
+        "gold": [
+          "loyalty-program"
+        ],
+        "gold_rank": 5,
+        "top3": [
+          "group-orders",
+          "damaged-item",
+          "returns-window"
+        ]
+      },
+      {
+        "qid": "P11",
+        "kind": "paraphrase",
+        "question": "Another shop is selling the same boots for less this week. Can I get the difference back?",
+        "gold": [
+          "price-match"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "exchange-size",
+          "price-match",
+          "boot-sizing"
+        ]
+      },
+      {
+        "qid": "P13",
+        "kind": "paraphrase",
+        "question": "I live in Toronto. Can you send me a tent, and will I owe extra tax when it arrives?",
+        "gold": [
+          "international-shipping"
+        ],
+        "gold_rank": 16,
+        "top3": [
+          "tent-sizing",
+          "gift-wrapping",
+          "repair-service"
+        ]
+      },
+      {
+        "qid": "P16",
+        "kind": "paraphrase",
+        "question": "I only need a bear canister for one weekend trip. Can I borrow one instead of buying?",
+        "gold": [
+          "rental-program"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "damaged-item",
+          "rental-program",
+          "tent-sizing"
+        ]
+      },
+      {
+        "qid": "P17",
+        "kind": "paraphrase",
+        "question": "I am at university and money is tight. Is there a cheaper price for people in education?",
+        "gold": [
+          "student-discount"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "tent-sizing",
+          "student-discount",
+          "loyalty-program"
+        ]
+      },
+      {
+        "qid": "P18",
+        "kind": "paraphrase",
+        "question": "The box was crushed and the stove inside is dented. How do I get a replacement?",
+        "gold": [
+          "damaged-item"
+        ],
+        "gold_rank": 2,
+        "top3": [
+          "returns-window",
+          "damaged-item",
+          "order-tracking"
+        ]
+      },
+      {
+        "qid": "P20",
+        "kind": "paraphrase",
+        "question": "I need a headlamp today, not next week. Can I order now and collect it from a shop this afternoon?",
+        "gold": [
+          "store-pickup"
+        ],
+        "gold_rank": 4,
+        "top3": [
+          "returns-window",
+          "exchange-size",
+          "damaged-item"
+        ]
+      }
+    ]
+  }
+}

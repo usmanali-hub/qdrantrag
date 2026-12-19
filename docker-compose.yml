@@ -1,0 +1,16 @@
+# Real Qdrant server for qdrantrag.
+# Usage:
+#   docker compose up -d
+#   python -m qdrantrag bench --url http://localhost:6333
+#   python -m qdrantrag ask "How long do refunds take?" --url http://localhost:6333
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+volumes:
+  qdrant_storage:
